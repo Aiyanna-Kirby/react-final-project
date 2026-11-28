@@ -3,12 +3,12 @@ import React from "react";
 const Sort = () => {
   return (
     <section id="interact">
-      <div class="container interact__container">
-        <div class="row interact__row">
-          <div class="interactives">
-            <h2 class="search__main">Search Results:</h2>
-            <div class="search__filter">
-              <h4 class="search__filter--title">Search Filter:</h4>
+      <div className="container interact__container">
+        <div className="row interact__row">
+          <div className="interactives">
+            <h2 className="search__main">Search Results:</h2>
+            <div className="search__filter">
+              <h4 className="search__filter--title">Search Filter:</h4>
               <select id="filter" onchange="filteranimeData(event)">
                 <option value="" disabled selected>
                   Sort
