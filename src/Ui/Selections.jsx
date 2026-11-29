@@ -56,7 +56,6 @@ const Selections = () => {
                 </>
               )}
             </div>
-            {/* <i className="fa-solid fa-arrows-spin anime__loading anime__loading-icon"></i> */}
           </div>
         </div>
       </div>

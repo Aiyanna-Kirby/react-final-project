@@ -8,7 +8,6 @@ const Sort = () => {
           <div className="interactives">
             <h2 className="search__main">Search Results:</h2>
             <div className="search__filter">
-              <h4 className="search__filter--title">Search Filter:</h4>
               <select id="filter" onchange="filteranimeData(event)">
                 <option value="" disabled selected>
                   Sort

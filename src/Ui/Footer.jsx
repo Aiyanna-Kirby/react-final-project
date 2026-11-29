@@ -7,10 +7,10 @@ const Footer = () => {
       <div className="container footer__container">
         <div className="row footer__row">
           <div className="footer__links">
-            <Link path="/" className="footer__link footer__link--hover">
+            <Link to="/" className="footer__link footer__link--hover">
               Home
             </Link>
-            <Link path="/animeselections" className="footer__link footer__link--hover">
+            <Link to="/animeselections" className="footer__link footer__link--hover">
               Find Your Next Watch
             </Link>
             <Link className="footer__link footer__link--hover contact__link">
