@@ -3,24 +3,18 @@ import React, { useEffect, useState } from "react";
 
 const Selections = () => {
   const [anime, setAnime] = useState([]);
-  const [img, setImg] = useState();
+  const [loading, setLoading] = useState();
 
   async function fetchAnime() {
+    setLoading(true);
     const { data } = await axios.get("https://kitsu.io/api/edge/anime");
     setAnime(data.data);
+    setLoading(false);
   }
 
   useEffect(() => {
     fetchAnime();
   }, []);
-
-  useEffect(() => {
-    const image = new Image();
-    image.src = anime.attributes.posterImage.small;
-    image.onload = () => {
-      setImg(image);
-    };
-  });
 
   return (
     <section id="anime__selection">
@@ -28,11 +22,23 @@ const Selections = () => {
         <div className="row anime__selection--row">
           <div className="anime__display anime-elements">
             <div className="display__card">
-              {img ? (
+              {loading ? (
+                new Array(12).fill(0).map((_, index) => (
+                  <>
+                    <div className="skeleton anime__poster--skeleton"></div>
+                    <div className="skeleton anime__title--skeleton"></div>
+                    <div className="skeleton anime__rating--skeleton"></div>
+                  </>
+                ))
+              ) : (
                 <>
                   {anime.slice(0, 12).map((anime) => (
                     <>
-                      <img src={img.src} className="anime__cover" alt="" />
+                      <img
+                        src={anime.attributes.posterImage.small}
+                        className="anime__cover"
+                        alt=""
+                      />
                       <div className="show__details">
                         <p className="show__detail">
                           <i>Title:</i> {anime.attributes.canonicalTitle}
@@ -47,12 +53,6 @@ const Selections = () => {
                       </div>
                     </>
                   ))}
-                </>
-              ) : (
-                <>
-                  <div className="skeleton anime__poster--skeleton"></div>
-                  <div className="skeleton anime__title--skeleton"></div>
-                  <div className="skeleton anime__rating--skeleton"></div>
                 </>
               )}
             </div>
