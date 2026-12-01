@@ -4,7 +4,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Sort from "../Ui/Sort";
 
 const AnimeSelection = () => {
-  <Sort></Sort>
   const [anime, setAnime] = useState([]);
   const [loading, setLoading] = useState();
 
@@ -19,65 +18,116 @@ const AnimeSelection = () => {
     fetchAnime();
   }, []);
 
+  function filterAnime(filter) {
+    if (filter === "A_TO_Z") {
+      setAnime(
+        anime
+          .slice()
+          .sort((a, b) =>
+            a.attributes.canonicalTitle.localeCompare(
+              b.attributes.canonicalTitle,
+            ),
+          ),
+      );
+    }
+
+    if (filter === "Z_TO_A") {
+      setAnime(
+        anime
+          .slice()
+          .sort((a, b) =>
+            b.attributes.canonicalTitle.localeCompare(
+              a.attributes.canonicalTitle,
+            ),
+          ),
+      );
+    }
+
+    if (filter === "AGE_RATING_LOW_TO_HIGH") {
+      setAnime(
+        anime
+          .slice()
+          .sort((a, b) =>
+            a.attributes.ageRating.localeCompare(b.attributes.ageRating),
+          ),
+      );
+    }
+
+    if (filter === "AGE_RATING_HIGH_TO_LOW") {
+      setAnime(
+        anime
+          .slice()
+          .sort((a, b) =>
+            b.attributes.ageRating.localeCompare(a.attributes.ageRating),
+          ),
+      );
+    }
+  }
+
   return (
-    <><Sort></Sort><><>
-      <form class="search__form">
-        <input
-          type="search"
-          placeholder="Browse Anime Here..."
-          id="search-area"
-          class="search__area" />
-        <button
-          class="search__btn btn"
-          id="search-button"
-        >
-          {<FontAwesomeIcon icon="magnifying-glass"></FontAwesomeIcon>}
-        </button>
-      </form>
-    </><>
-        <section id="anime__selection">
-          <div className="container anime__selection--container">
-            <div className="row anime__selection--row">
-              <div className="anime__display anime-elements">
-                <div className="display__card">
-                  {loading ? (
-                    new Array(12).fill(0).map((_, index) => (
-                      <>
-                        <div className="skeleton anime__poster--skeleton"></div>
-                        <div className="skeleton anime__title--skeleton"></div>
-                        <div className="skeleton anime__rating--skeleton"></div>
-                      </>
-                    ))
-                  ) : (
-                    <>
-                      {anime.slice(0, 12).map((anime) => (
+    <>
+      <Sort filterAnime={filterAnime}></Sort>
+      <>
+        <>
+          <form class="search__form">
+            <input
+              type="search"
+              placeholder="Browse Anime Here..."
+              id="search-area"
+              class="search__area"
+            />
+            <button class="search__btn btn" id="search-button">
+              {<FontAwesomeIcon icon="magnifying-glass"></FontAwesomeIcon>}
+            </button>
+          </form>
+        </>
+        <>
+          <section id="anime__selection">
+            <div className="container anime__selection--container">
+              <div className="row anime__selection--row">
+                <div className="anime__display anime-elements">
+                  <div className="display__card">
+                    {loading ? (
+                      new Array(12).fill(0).map((_, index) => (
                         <>
-                          <img
-                            src={anime.attributes.posterImage.small}
-                            className="anime__cover"
-                            alt="" />
-                          <div className="show__details">
-                            <p className="show__detail">
-                              <i>Title:</i> {anime.attributes.canonicalTitle}
-                            </p>
-                            <p className="show__detail">
-                              <i>Rating:</i> {anime.attributes.ageRatingGuide}
-                            </p>
-                            <button className="watch__btn">
-                              Watch Now!{" "}
-                              <i className="fa-regular fa-circle-play"></i>
-                            </button>
-                          </div>
+                          <div className="skeleton anime__poster--skeleton"></div>
+                          <div className="skeleton anime__title--skeleton"></div>
+                          <div className="skeleton anime__rating--skeleton"></div>
                         </>
-                      ))}
-                    </>
-                  )}
+                      ))
+                    ) : (
+                      <>
+                        {anime.slice(0, 12).map((anime) => (
+                          <>
+                            <img
+                              src={anime.attributes.posterImage.small}
+                              className="anime__cover"
+                              alt=""
+                            />
+                            <div className="show__details">
+                              <p className="show__detail">
+                                <i>Title:</i> {anime.attributes.canonicalTitle}
+                              </p>
+                              <p className="show__detail">
+                                <i>Rating:</i> {anime.attributes.ageRating}
+                              </p>
+                              <button className="watch__btn">
+                                Watch Now!{" "}
+                                <i className="fa-regular fa-circle-play"></i>
+                              </button>
+                            </div>
+                          </>
+                        ))}
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-      </></></>
+          </section>
+        </>
+      </>
+    </>
   );
 };
 
