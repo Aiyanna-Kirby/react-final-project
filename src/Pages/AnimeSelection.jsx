@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Sort from "../Ui/Sort";
+import { Link } from "react-router-dom";
 
 const AnimeSelection = () => {
   const [anime, setAnime] = useState([]);
@@ -111,10 +112,11 @@ const AnimeSelection = () => {
                               <p className="show__detail">
                                 <i>Rating:</i> {anime.attributes.ageRating}
                               </p>
-                              <button className="watch__btn">
-                                Watch Now!{" "}
-                                <i className="fa-regular fa-circle-play"></i>
-                              </button>
+                              <Link to={`/animeselections/${anime.attributes.canonicalTitle}`}>
+                                <button className="watch__btn">
+                                  Watch Now!
+                                </button>
+                              </Link>
                             </div>
                           </>
                         ))}

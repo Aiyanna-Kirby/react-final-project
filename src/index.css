@@ -405,7 +405,7 @@ input[type="search"]::-webkit-search-results-decoration {
 .watch__btn:hover {
   background-color: #decbe7;
   transform: scale(1.08);
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
 .show__synopsis {
