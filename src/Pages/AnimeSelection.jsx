@@ -30,7 +30,6 @@ const AnimeSelection = () => {
         <button
           class="search__btn btn"
           id="search-button"
-          onclick="searchAPI(event)"
         >
           {<FontAwesomeIcon icon="magnifying-glass"></FontAwesomeIcon>}
         </button>

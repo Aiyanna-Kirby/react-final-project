@@ -1,6 +1,10 @@
-import React from "react";
+import react from "react";
 
 const Sort = () => {
+  function filterAnime() {
+
+  }
+
   return (
     <section id="interact">
       <div className="container interact__container">
@@ -8,14 +12,14 @@ const Sort = () => {
           <div className="interactives">
             <h2 className="search__main">Search Results:</h2>
             <div className="search__filter">
-              <select id="filter" onchange="filteranimeData(event)">
+              <select id="filter" onChange={(event) => filterAnime(event.target.value)}>
                 <option value="" disabled selected>
                   Sort
                 </option>
-                <option value="LOW_TO_HIGH">Length, Low to High</option>
-                <option value="HIGH_TO_LOW">Length, High to Low</option>
                 <option value="A_TO_Z">Title, A to Z</option>
                 <option value="Z_TO_A">Title, Z to A</option>
+                <option value="AGE_RATING">Age Rating, Low to High</option>
+                <option value="AGE_RATING">Age Rating, High to Low</option>
               </select>
             </div>
           </div>
