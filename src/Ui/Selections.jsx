@@ -47,8 +47,8 @@ const Selections = () => {
                         <p className="show__detail">
                           <i>Rating:</i> {anime.attributes.ageRatingGuide}
                         </p>
-                        <Link to={`/animeselections/${anime.attributes.canonicalTitle}`}>
-                          <button className="watch__btn">Watch Now!</button>
+                        <Link to={`/animeselections/canonicalTitle`}>
+                          <button className="watch__btn">More Info!</button>
                         </Link>
                       </div>
                     </>

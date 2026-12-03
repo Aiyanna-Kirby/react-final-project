@@ -114,7 +114,7 @@ const AnimeSelection = () => {
                               </p>
                               <Link to={`/animeselections/${anime.attributes.canonicalTitle}`}>
                                 <button className="watch__btn">
-                                  Watch Now!
+                                  More Info!
                                 </button>
                               </Link>
                             </div>
