@@ -70,7 +70,7 @@ const AnimeSelection = ({ anime, loading, setAnime }) => {
           <section id="anime__selection">
             <div className="container anime__selection--container">
               <div className="row anime__selection--row">
-                <div className="anime__display anime-elements">
+                <div className="anime__display">
                   <div className="display__card">
                     {loading ? (
                       new Array(12).fill(0).map((_, index) => (

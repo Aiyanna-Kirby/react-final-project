@@ -344,10 +344,6 @@ input[type="search"]::-webkit-search-results-decoration {
 /* SEARCH INTERACTIVES */
 .anime__selection--container {
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto;
   background-color: #fbd8de;
 }
 
@@ -356,16 +352,6 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 /* ANIME DISPLAY */
-
-.anime__display {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
 .display__card {
   display: flex;
   flex-direction: column;

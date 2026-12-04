@@ -31,7 +31,7 @@ function App() {
           <Route
             path="/animeselections"
             element={
-              <AnimeSelection anime={anime} loading={loading}></AnimeSelection>
+              <AnimeSelection anime={anime} loading={loading} setAnime={setAnime}></AnimeSelection>
             }
           ></Route>
           <Route
