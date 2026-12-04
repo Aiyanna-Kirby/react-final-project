@@ -3,10 +3,12 @@ import { Link, useParams } from "react-router-dom";
 
 const AnimeInfo = ({ data }) => {
   const { canonicalTitle } = useParams();
-  const anime = data.find((item) => item.attributes.canonicalTitle === canonicalTitle);
+  const anime = data.find(
+    (item) => item.attributes.canonicalTitle === canonicalTitle,
+  );
 
   if (!anime) {
-    return <p>Anime not found</p>;
+    return <p className="anime__info--error-state">Anime not found</p>;
   }
 
   return (
@@ -17,28 +19,38 @@ const AnimeInfo = ({ data }) => {
             <h1 className="anime__info--back-btn"> ← Back to Browse </h1>
           </Link>
           <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtAOyPGkmM3DD2LZzOfKgU9HA85qc3tFm0x1UuqvhJCg&s"
+            src={anime.attributes.posterImage.small}
             className="anime__info--cover"
             alt=""
           />
           <div className="show__details">
             <p className="show__detail anime__info--detail">
-              <i>Title:</i> Haikyuu
+              <i>Title:</i> {anime.attributes.canonicalTitle}
             </p>
             <p className="show__detail anime__info--detail">
-              <i>Rating:</i> 14+
+              <i>Rating:</i> {anime.attributes.ageRating}
             </p>
           </div>
         </div>
         <div className="anime__info">
-          <p className=" anime__information anime__rating">4.6/5 stars</p>
-          <p className=" anime__information anime__length">4 seasons</p>
-          <p className=" anime__information anime__type">Series</p>
-          <p className=" anime__information anime__synopsis">
-            Haikyuu!! is a Japanese sports drama manga series written and
-            illustrated by Haruichi Furudate.
+          <p className=" anime__information anime__rating">
+            <i>Approval Rate:</i> {anime.attributes.averageRating}/100
           </p>
-          <p className=" anime__information anime__status">Completed</p>
+          <p className=" anime__information anime__length">
+            <i>Length:</i> {anime.attributes.episodeCount} episodes
+          </p>
+          <p className=" anime__information anime__type">
+            {" "}
+            <i>Show Type:</i> Series
+          </p>
+          <p className=" anime__information anime__synopsis">
+            {" "}
+            <i>Summary:</i> {anime.attributes.synopsis}
+          </p>
+          <p className=" anime__information anime__status">
+            {" "}
+            <i>Completion Status:</i> {anime.attributes.status}
+          </p>
           <div className="anime__info--btn-wrapper">
             <button className="watch__btn anime__info--btn">Watch Now!</button>
           </div>

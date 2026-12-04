@@ -1,24 +1,8 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Sort from "../Ui/Sort";
 import { Link } from "react-router-dom";
 
 const AnimeSelection = ({ anime, loading, setAnime }) => {
-  const [selection, setAnime] = useState([]);
-  const [loading, setLoading] = useState();
-
-  async function fetchAnime() {
-    setLoading(true);
-    const { data } = await axios.get("https://kitsu.io/api/edge/anime");
-    setAnime(data.data);
-    setLoading(false);
-  }
-
-  useEffect(() => {
-    fetchAnime();
-  }, []);
-
   function filterAnime(filter) {
     if (filter === "A_TO_Z") {
       setAnime(
