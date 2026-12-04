@@ -1,10 +1,17 @@
 import React from "react";
+import { Link, useParams } from "react-router-dom";
 
-const AnimeInfo = () => {
+const AnimeInfo = ({ data }) => {
+  const { canonicalTitle } = useParams();
+  const anime = data.find((data) => anime.attributes.canonicalTitle === canonicalTitle);
+
   return (
     <div className="container anime__info--container">
       <div className="row anime__info--row">
         <div className="title__info">
+          <Link to="/animeselections">
+            <h1 className="anime__info--back-btn"> ← Back to Browse </h1>
+          </Link>
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtAOyPGkmM3DD2LZzOfKgU9HA85qc3tFm0x1UuqvhJCg&s"
             className="anime__info--cover"

@@ -65,6 +65,8 @@ const AnimeSelection = () => {
     }
   }
 
+  
+
   return (
     <>
       <Sort filterAnime={filterAnime}></Sort>

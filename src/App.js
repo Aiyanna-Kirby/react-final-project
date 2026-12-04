@@ -18,7 +18,7 @@ function App() {
             element={<AnimeSelection></AnimeSelection>}
           ></Route>
           <Route
-            path="/animeselections/canonicalTitle"
+            path="/animeselections/:canonicalTitle"
             element={<AnimeInfo></AnimeInfo>}
           />
         </Routes>

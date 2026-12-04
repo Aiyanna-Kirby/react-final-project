@@ -22,7 +22,7 @@ const Selections = () => {
       <div className="container anime__selection--container">
         <div className="row anime__selection--row">
           <div className="anime__display anime-elements">
-            <div className="display__card">
+            <div className="display__card" key={anime.titles}>
               {loading ? (
                 new Array(12).fill(0).map((_, index) => (
                   <>

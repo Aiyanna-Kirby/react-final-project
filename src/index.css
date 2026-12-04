@@ -427,6 +427,18 @@ input[type="search"]::-webkit-search-results-decoration {
   align-items: center;
 }
 
+.anime__info--back-btn {
+  padding: 24px 0px;
+  color: #4cb5e8;
+  font-weight: 400;
+}
+
+.anime__info--back-btn:hover {
+  text-decoration: underline;
+  cursor: pointer;
+  color: #c1e7f5;
+}
+
 .title__info {
   max-width: 50%;
 }
