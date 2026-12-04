@@ -4,8 +4,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Sort from "../Ui/Sort";
 import { Link } from "react-router-dom";
 
-const AnimeSelection = () => {
-  const [anime, setAnime] = useState([]);
+const AnimeSelection = ({ anime, loading, setAnime }) => {
+  const [selection, setAnime] = useState([]);
   const [loading, setLoading] = useState();
 
   async function fetchAnime() {
@@ -65,8 +65,6 @@ const AnimeSelection = () => {
     }
   }
 
-  
-
   return (
     <>
       <Sort filterAnime={filterAnime}></Sort>
@@ -114,7 +112,9 @@ const AnimeSelection = () => {
                               <p className="show__detail">
                                 <i>Rating:</i> {anime.attributes.ageRating}
                               </p>
-                              <Link to={`/animeselections/${anime.attributes.canonicalTitle}`}>
+                              <Link
+                                to={`/animeselections/${anime.attributes.canonicalTitle}`}
+                              >
                                 <button className="watch__btn">
                                   More Info!
                                 </button>

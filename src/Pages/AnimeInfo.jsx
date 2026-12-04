@@ -3,7 +3,11 @@ import { Link, useParams } from "react-router-dom";
 
 const AnimeInfo = ({ data }) => {
   const { canonicalTitle } = useParams();
-  const anime = data.find((data) => anime.attributes.canonicalTitle === canonicalTitle);
+  const anime = data.find((item) => item.attributes.canonicalTitle === canonicalTitle);
+
+  if (!anime) {
+    return <p>Anime not found</p>;
+  }
 
   return (
     <div className="container anime__info--container">
