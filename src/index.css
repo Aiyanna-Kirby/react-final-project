@@ -445,7 +445,7 @@ input[type="search"]::-webkit-search-results-decoration {
 .anime__information {
   padding: 36px;
   color: #4cb5e8;
-  font-size: 32px;
+  font-size: 24px;
 }
 
 .anime__info--btn-wrapper {
@@ -463,6 +463,14 @@ input[type="search"]::-webkit-search-results-decoration {
   border: 2px solid #4cb5e8;
   border-radius: 24px;
   font-size: 26px;
+}
+
+.anime__info--error-state {
+  text-align: center;
+  font-size: 36px;
+  color: #4cb5e8;
+  font-weight: 300;
+  background-color: #fbd8de;
 }
 
 /* FOOTER */
