@@ -352,10 +352,16 @@ input[type="search"]::-webkit-search-results-decoration {
 }
 
 /* ANIME DISPLAY */
+.anime__display {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .display__card {
+  width: 25%;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
 }
 
@@ -375,6 +381,7 @@ input[type="search"]::-webkit-search-results-decoration {
   padding: 8px 0;
   color: #4cb5e8;
   font-weight: 400;
+  text-align: center;
 }
 
 .watch__btn {

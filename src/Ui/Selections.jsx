@@ -22,40 +22,40 @@ const Selections = () => {
       <div className="container anime__selection--container">
         <div className="row anime__selection--row">
           <div className="anime__display anime-elements">
-            <div className="display__card" key={anime.titles}>
-              {loading ? (
-                new Array(12).fill(0).map((_, index) => (
-                  <>
-                    <div className="skeleton anime__poster--skeleton"></div>
-                    <div className="skeleton anime__title--skeleton"></div>
-                    <div className="skeleton anime__rating--skeleton"></div>
-                  </>
-                ))
-              ) : (
-                <>
-                  {anime.slice(0, 12).map((anime) => (
-                    <>
-                      <img
-                        src={anime.attributes.posterImage.small}
-                        className="anime__cover"
-                        alt=""
-                      />
-                      <div className="show__details">
-                        <p className="show__detail">
-                          <i>Title:</i> {anime.attributes.canonicalTitle}
-                        </p>
-                        <p className="show__detail">
-                          <i>Rating:</i> {anime.attributes.ageRatingGuide}
-                        </p>
-                        <Link to={`/animeselections/${anime.attributes.canonicalTitle}`}>
-                          <button className="watch__btn">More Info!</button>
-                        </Link>
-                      </div>
-                    </>
-                  ))}
-                </>
-              )}
-            </div>
+            {loading ? (
+              new Array(12).fill(0).map((_, index) => (
+                <div className="display__card">
+                  <div className="skeleton anime__poster--skeleton"></div>
+                  <div className="skeleton anime__title--skeleton"></div>
+                  <div className="skeleton anime__rating--skeleton"></div>
+                </div>
+              ))
+            ) : (
+              <>
+                {anime.slice(0, 12).map((anime) => (
+                  <div className="display__card" key={anime.id}>
+                    <img
+                      src={anime.attributes.posterImage.small}
+                      className="anime__cover"
+                      alt=""
+                    />
+                    <div className="show__details">
+                      <p className="show__detail">
+                        <i>Title:</i> {anime.attributes.canonicalTitle}
+                      </p>
+                      <p className="show__detail">
+                        <i>Rating:</i> {anime.attributes.ageRatingGuide}
+                      </p>
+                      <Link
+                        to={`/animeselections/${anime.attributes.canonicalTitle}`}
+                      >
+                        <button className="watch__btn">More Info!</button>
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>
