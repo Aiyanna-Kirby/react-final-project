@@ -54,7 +54,7 @@ const AnimeSelection = ({ anime, loading, setAnime }) => {
       <Sort filterAnime={filterAnime}></Sort>
       <>
         <>
-          <form class="search__form">
+          <form className="search__form">
             <input
               type="search"
               placeholder="Browse Anime Here..."

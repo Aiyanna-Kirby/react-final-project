@@ -6,10 +6,12 @@ import AnimeInfo from "./Pages/AnimeInfo";
 import Nav from "./Ui/Nav";
 import Footer from "./Ui/Footer";
 import axios from "axios";
+import Modal from "./Ui/Modal";
 
 function App() {
   const [anime, setAnime] = useState([]);
   const [loading, setLoading] = useState();
+  const [showModal, setShowModal] = useState(false);
 
   async function fetchAnime() {
     setLoading(true);
@@ -39,6 +41,7 @@ function App() {
             element={<AnimeInfo data={anime}></AnimeInfo>}
           />
         </Routes>
+        <Modal showModal={showModal} setShowModal={setShowModal}></Modal>
         <Footer></Footer>
       </div>
     </Router>
