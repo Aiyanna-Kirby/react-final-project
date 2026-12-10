@@ -145,21 +145,24 @@ footer {
 
 .modal__link:hover {
   cursor: pointer;
-  color: black;
+  color: #8ebdea;
   transform: scale(1.08);
 }
 
 .close-button {
-  color: #e9dcef;
+  color: #4cb5e8;
+  font-weight: 300;
   float: right;
-  font-size: 30px;
-  font-weight: bold;
+  font-size: 24px;
+  text-decoration: underline;
+  border: none;
+  background: none;
   transition: all 300ms ease;
 }
 
 .close-button:hover,
 .close-button:focus {
-  color: black;
+  color: #8ebdea;
   text-decoration: none;
   cursor: pointer;
   transform: scale(1.07);
@@ -474,77 +477,6 @@ input[type="search"]::-webkit-search-results-decoration {
   background-color: #fbd8de;
 }
 
-/* MODAL */
-#open__modal {
-  position: fixed;
-  z-index: 6;
-  right: 50px;
-  top: 50px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: all 300ms ease-in;
-}
-
-.navigate__modal {
-  display: none;
-  position: fixed;
-  z-index: 100;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: #b9d6f2;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.navigate__modal.show {
-  display: block;
-  opacity: 1;
-}
-
-.modal-content {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-around;
-  background-color: #62bec1;
-  margin: 15% auto;
-  padding: 24px;
-  border: 1px solid #363732;
-  width: 80%;
-  color: #363732;
-}
-
-.modal__link {
-  color: #363732;
-  transition: all 300ms ease;
-}
-
-.modal__link:hover {
-  cursor: pointer;
-  color: black;
-  transform: scale(1.08);
-}
-
-.close-button {
-  color: #363732;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-  transition: all 300ms ease;
-}
-
-.close-button:hover,
-.close-button:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-  transform: scale(1.07);
-}
-
 /* FOOTER */
 
 footer {
@@ -618,12 +550,28 @@ footer {
   }
 
   .search__btn {
-    position: absolute;
-    right: 90px;
-    top: 212px;
+    display: none;
   }
 
-  .show__synopsis {
+  .anime__info--row {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .title__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .anime__information {
+    text-align: center;
+  }
+
+  .anime__synopsis {
     text-align: center;
   }
 }
@@ -634,6 +582,14 @@ footer {
   .nav__container {
     max-width: 400px;
     display: flex;
+  }
+
+  .display__card {
+    width: 100%;
+  }
+
+  .anime__info--back-btn {
+    font-size: 24px;
   }
 
   #open__modal {
@@ -665,7 +621,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 390px;
+    max-width: 480px;
   }
 
   .search__btn {
@@ -674,7 +630,18 @@ footer {
     top: 127px;
   }
 
-  .show__synopsis {
+  .title__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .anime__information {
+    text-align: center;
+  }
+
+  .anime__synopsis {
     display: none;
   }
 }

@@ -6,11 +6,10 @@ import reportWebVitals from "./reportWebVitals";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faMagnifyingGlass,
-  faEllipsis,
-  faX,
+  faEllipsis
 } from "@fortawesome/free-solid-svg-icons";
 
-library.add(faMagnifyingGlass, faEllipsis, faX);
+library.add(faMagnifyingGlass, faEllipsis);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

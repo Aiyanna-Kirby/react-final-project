@@ -18,19 +18,17 @@ function Modal({ showModal, setShowModal }) {
               className="close-button"
               onClick={() => setShowModal(false)}
               aria-label="Close Navigation"
-            >
-              <FontAwesomeIcon icon="X"></FontAwesomeIcon>
-            </button>
+            > X</button>
             <Link
-              className="modal__link"
               to="/"
+              className="modal__link"
               onClick={() => setShowModal(false)}
             >
               Home
             </Link>
             <Link
+              to="/animeselections"
               className="modal__link"
-              to="/anime-selection"
               onClick={() => setShowModal(false)}
             >
               Find Your Next Watch
