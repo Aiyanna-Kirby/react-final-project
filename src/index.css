@@ -95,6 +95,7 @@ footer {
 /* Modal */
 
 #open__modal {
+  display: none;
   position: fixed;
   z-index: 6;
   right: 50px;
