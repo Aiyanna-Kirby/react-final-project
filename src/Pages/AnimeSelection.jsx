@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 
 const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
-  const [search, setSearch] = useState();
+  const [search, setSearch] = useState("");
 
   function filterAnime(filter) {
     if (filter === "A_TO_Z") {
@@ -105,6 +105,14 @@ const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
                     ))
                   ) : (
                     <>
+                      {anime.length === 0 && (
+                        <>
+                          <h1 className="error__on-search">
+                            すみません! No Anime Found! c( O.O )ɔ
+                          </h1>
+                          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLTTHdTy6vS79SQ4I6R-N0a3OlKVLP-2IyDDGnaVBGQA&s=10" alt="" className="error__on-search-img"></img>
+                        </>
+                      )}
                       {anime.slice(0, 12).map((anime) => (
                         <div className="display__card">
                           <img

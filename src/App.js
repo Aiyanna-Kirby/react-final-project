@@ -10,7 +10,7 @@ import Modal from "./Ui/Modal";
 
 function App() {
   const [anime, setAnime] = useState([]);
-  const [loading, setLoading] = useState();
+  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [originalAnime, setOriginalAnime] = useState([]);
 

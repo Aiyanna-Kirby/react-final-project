@@ -92,6 +92,23 @@ footer {
   width: 125px;
 }
 
+.error__on-search {
+  width: 100%;
+  text-align: center;
+  font-size: 36px;
+  color: #4cb5e8;
+}
+
+.error__on-search-img {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 16px;
+  height: 400px;
+  width: 500px;
+}
+
 /* Modal */
 
 #open__modal {
@@ -592,6 +609,14 @@ footer {
     font-size: 24px;
   }
 
+  .error__on-search {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 36px;
+    color: #4cb5e8;
+  }
+
   #open__modal {
     display: block;
     position: fixed;
@@ -625,9 +650,7 @@ footer {
   }
 
   .search__btn {
-    position: absolute;
-    right: 53px;
-    top: 127px;
+    display: none;
   }
 
   .title__info {
