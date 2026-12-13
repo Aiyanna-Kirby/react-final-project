@@ -5,15 +5,11 @@ import { Link } from "react-router-dom";
 const Selections = () => {
   const [anime, setAnime] = useState([]);
   const [loading, setLoading] = useState();
-  const [originalAnime, setOriginalAnime] = useState([]);
 
   async function fetchAnime() {
-    console.log("Fetching anime...");
-
     setLoading(true);
     const { data } = await axios.get("https://kitsu.io/api/edge/anime");
     setAnime(data.data);
-    setOriginalAnime(data.data);
     setLoading(false);
   }
 

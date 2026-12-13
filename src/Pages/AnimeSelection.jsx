@@ -3,9 +3,8 @@ import Sort from "../Ui/Sort";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
-const AnimeSelection = ({ anime, loading, setAnime }) => {
+const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
   const [search, setSearch] = useState();
-  const [originalAnime, setOriginalAnime] = useState([]);
 
   function filterAnime(filter) {
     if (filter === "A_TO_Z") {
@@ -61,9 +60,6 @@ const AnimeSelection = ({ anime, loading, setAnime }) => {
         .toLowerCase()
         .includes(search.toLowerCase()),
     );
-
-    console.log("Original anime:", originalAnime);
-    console.log("Search results:", results);
 
     setAnime(results);
   }

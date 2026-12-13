@@ -12,11 +12,13 @@ function App() {
   const [anime, setAnime] = useState([]);
   const [loading, setLoading] = useState();
   const [showModal, setShowModal] = useState(false);
+  const [originalAnime, setOriginalAnime] = useState([]);
 
   async function fetchAnime() {
     setLoading(true);
     const { data } = await axios.get("https://kitsu.io/api/edge/anime");
     setAnime(data.data);
+    setOriginalAnime(data.data);
     setLoading(false);
   }
 
@@ -33,7 +35,7 @@ function App() {
           <Route
             path="/animeselections"
             element={
-              <AnimeSelection anime={anime} loading={loading} setAnime={setAnime}></AnimeSelection>
+              <AnimeSelection anime={anime} loading={loading} setAnime={setAnime} originalAnime={originalAnime}></AnimeSelection>
             }
           ></Route>
           <Route
@@ -42,6 +44,7 @@ function App() {
           />
         </Routes>
         <Modal showModal={showModal} setShowModal={setShowModal}></Modal>
+
         <Footer></Footer>
       </div>
     </Router>
