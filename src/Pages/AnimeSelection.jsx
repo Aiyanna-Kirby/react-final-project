@@ -1,8 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Sort from "../Ui/Sort";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const AnimeSelection = ({ anime, loading, setAnime }) => {
+  const [search, setSearch] = useState();
+  const [originalAnime, setOriginalAnime] = useState([]);
+
   function filterAnime(filter) {
     if (filter === "A_TO_Z") {
       setAnime(
@@ -49,13 +53,33 @@ const AnimeSelection = ({ anime, loading, setAnime }) => {
     }
   }
 
+  function searchAnime(event) {
+    event.preventDefault();
+
+    const results = originalAnime.filter((item) =>
+      item.attributes.canonicalTitle
+        .toLowerCase()
+        .includes(search.toLowerCase()),
+    );
+
+    console.log("Original anime:", originalAnime);
+    console.log("Search results:", results);
+
+    setAnime(results);
+  }
+
+  function filterTitles(event) {
+    setSearch(event.target.value);
+  }
+
   return (
     <>
       <Sort filterAnime={filterAnime}></Sort>
       <>
         <>
-          <form className="search__form">
+          <form className="search__form" onSubmit={searchAnime}>
             <input
+              onChange={filterTitles}
               type="search"
               placeholder="Browse Anime Here..."
               id="search-area"
@@ -64,6 +88,7 @@ const AnimeSelection = ({ anime, loading, setAnime }) => {
             <button
               class="search__btn btn"
               id="search-button"
+              onClick={searchAnime}
             >
               {<FontAwesomeIcon icon="magnifying-glass"></FontAwesomeIcon>}
             </button>
