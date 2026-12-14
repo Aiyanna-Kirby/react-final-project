@@ -2,8 +2,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Sort from "../Ui/Sort";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import axios from "axios";
 
-const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
+const AnimeSelection = ({ anime, loading, setAnime }) => {
   const [search, setSearch] = useState("");
 
   function filterAnime(filter) {
@@ -52,10 +53,16 @@ const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
     }
   }
 
-  function searchAnime(event) {
+  async function searchAnime(event) {
     event.preventDefault();
 
-    const results = originalAnime.filter((item) =>
+    const searchTerm = document.getElementById("search-area").value.trim();
+
+    const { data } = await axios.get(
+      `https://kitsu.io/api/edge/anime?filter[text]=${searchTerm}`,
+    );
+
+    const results = data.data.filter((item) =>
       item.attributes.canonicalTitle
         .toLowerCase()
         .includes(search.toLowerCase()),
@@ -82,9 +89,9 @@ const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
               class="search__area"
             />
             <button
+              onClick={searchAnime}
               class="search__btn btn"
               id="search-button"
-              onClick={searchAnime}
             >
               {<FontAwesomeIcon icon="magnifying-glass"></FontAwesomeIcon>}
             </button>
@@ -110,7 +117,11 @@ const AnimeSelection = ({ anime, loading, setAnime, originalAnime }) => {
                           <h1 className="error__on-search">
                             すみません! No Anime Found! c( O.O )ɔ
                           </h1>
-                          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLTTHdTy6vS79SQ4I6R-N0a3OlKVLP-2IyDDGnaVBGQA&s=10" alt="" className="error__on-search-img"></img>
+                          <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLTTHdTy6vS79SQ4I6R-N0a3OlKVLP-2IyDDGnaVBGQA&s=10"
+                            alt=""
+                            className="error__on-search-img"
+                          ></img>
                         </>
                       )}
                       {anime.slice(0, 12).map((anime) => (
